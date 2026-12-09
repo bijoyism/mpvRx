@@ -1077,6 +1077,7 @@ class MPVView(
       add("sub-shadow-offset" to subtitlesPreferences.shadowOffset.get().toString())
       add("sub-back-radius" to subtitlesPreferences.backgroundRadius.get().toString())
       add("sub-scale" to subtitlesPreferences.subScale.get().toString())
+      add("sub-scale-by-window" to if (subtitlesPreferences.scaleByWindow.get()) "yes" else "no")
       add("sub-pos" to clampSubtitlePosition(subtitlesPreferences.subPos.get()).toString())
       // Secondary has its own position/scale only.
       add("secondary-sub-scale" to subtitlesPreferences.secondarySubScale.get().toString())
