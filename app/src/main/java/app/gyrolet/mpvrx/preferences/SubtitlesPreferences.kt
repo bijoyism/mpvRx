@@ -34,6 +34,8 @@ class SubtitlesPreferences(
   val fontSize = preferenceStore.getInt("sub_font_size", 55)
   val subScale = preferenceStore.getFloat("sub_scale", 1f)
   val secondarySubScale = preferenceStore.getFloat("secondary_sub_scale", 1f)
+  /** Scale subtitle rendering relative to the playback window, not a fixed 720p reference. */
+  val scaleByWindow = preferenceStore.getBoolean("sub_scale_by_window", true)
   val borderSize = preferenceStore.getInt("sub_border_size", 3)
   val bold = preferenceStore.getBoolean("sub_bold", false)
   val italic = preferenceStore.getBoolean("sub_italic", false)
