@@ -15,6 +15,7 @@ local cropdetect_label = "mpvrx-autocrop-detect"
 local timers = { auto_delay = nil, detect_crop = nil }
 local hwdec_backup = nil
 local enabled = mp.get_property_native("user-data/mpvrx/auto-crop-enabled") == true
+local applied_crop_value = nil
 
 local function remove_cropdetect()
     local filters = mp.get_property_native("vf") or {}
@@ -96,9 +97,9 @@ local function apply_detected_crop(metadata)
         return
     end
 
-    mp.commandv("no-osd", "set", "file-local-options/video-crop",
-        string.format("%dx%d+%d+%d", w, h, x, y))
-    mp.msg.info(string.format("Auto-crop applied: %dx%d+%d+%d", w, h, x, y))
+    applied_crop_value = string.format("%dx%d+%d+%d", w, h, x, y)
+    mp.commandv("no-osd", "set", "file-local-options/video-crop", applied_crop_value)
+    mp.msg.info("Auto-crop applied: " .. applied_crop_value)
 end
 
 local function finish_detection()
@@ -135,6 +136,7 @@ end
 
 local function on_file_loaded()
     cleanup()
+    applied_crop_value = nil
     if not enabled then return end
 
     local delay = mp.get_property_number("playback-time", 0) < options.auto_delay
@@ -156,8 +158,12 @@ local function on_enabled_changed(_, value)
     enabled = value == true
     if not enabled then
         cleanup()
-        mp.command("no-osd set file-local-options/video-crop ''")
-    elseif mp.get_property("path") ~= "" then
+        if applied_crop_value ~= nil
+            and mp.get_property("video-crop", "") == applied_crop_value then
+            mp.command("no-osd set file-local-options/video-crop ''")
+        end
+        applied_crop_value = nil
+    elseif mp.get_property("path") ~= nil and mp.get_property("path") ~= "" then
         on_file_loaded()
     end
 end
