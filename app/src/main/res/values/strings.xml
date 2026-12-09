@@ -280,6 +280,8 @@
   <string name="pref_player_custom_skip_duration_summary">Duration to skip forward on custom skip button</string>
   <string name="pref_player_seeking_title">Seeking</string>
   <string name="pref_player_close_after_eof">Close after the end of playback</string>
+  <string name="pref_player_auto_crop_black_bars_title">Automatically remove black bars</string>
+  <string name="pref_player_auto_crop_black_bars_summary">Detect and crop black borders encoded into the video. Detection starts a few seconds after playback begins; the original video is never modified.</string>
   <string name="pref_player_remember_brightness">Remember display brightness</string>
   <string name="pref_player_gestures_brightness">Brightness gestures</string>
   <string name="pref_player_gestures_volume">Volume gestures</string>

@@ -41,6 +41,7 @@ import app.gyrolet.mpvrx.preferences.IntroSegmentProvider
 import app.gyrolet.mpvrx.preferences.PlayerPreferences
 import app.gyrolet.mpvrx.preferences.preference.collectAsState
 import app.gyrolet.mpvrx.ui.player.PlayerActivity
+import app.gyrolet.mpvrx.ui.player.PlaybackSession
 import app.gyrolet.mpvrx.ui.player.PlayerOrientation
 import app.gyrolet.mpvrx.ui.player.ResumePlaybackMode
 import app.gyrolet.mpvrx.ui.player.controls.TV_SEEK_DURATION_RANGE
@@ -220,6 +221,25 @@ object PlayerPreferencesScreen : ScrollableSettingsScreen {
                 value = closeAfterEndOfVideo,
                 onValueChange = preferences.closeAfterReachingEndOfVideo::set,
                 title = { Text(stringResource(R.string.pref_player_close_after_eof)) },
+              )
+
+              PreferenceDivider()
+
+              val autoCropBlackBars by preferences.autoCropBlackBars.collectAsState()
+              SwitchPreference(
+                modifier = Modifier.settingsSearchTarget(R.string.pref_player_auto_crop_black_bars_title),
+                value = autoCropBlackBars,
+                onValueChange = { enabled ->
+                  preferences.autoCropBlackBars.set(enabled)
+                  PlaybackSession.setPropertyBoolean("user-data/mpvrx/auto-crop-enabled", enabled)
+                },
+                title = { Text(stringResource(R.string.pref_player_auto_crop_black_bars_title)) },
+                summary = {
+                  Text(
+                    stringResource(R.string.pref_player_auto_crop_black_bars_summary),
+                    color = MaterialTheme.colorScheme.outline,
+                  )
+                },
               )
 
               PreferenceDivider()

@@ -9,6 +9,20 @@ internal object MpvScriptAssets {
   fun generatedDirectory(filesDir: File): File = File(filesDir, "mpvrx-generated-scripts")
 
   @Synchronized
+  fun installAutoCropScript(context: Context): File {
+    val directory = generatedDirectory(context.filesDir)
+    check(directory.isDirectory || directory.mkdirs()) { "Could not create generated script directory" }
+    val source =
+      context.assets
+        .open("mpv/mpvrx-autocrop.lua")
+        .bufferedReader()
+        .use { it.readText() }
+    return File(directory, "mpvrx-autocrop.lua").also { script ->
+      if (!script.isFile || script.readText() != source) script.writeText(source)
+    }
+  }
+
+  @Synchronized
   fun installStatisticsScript(context: Context): File {
     val directory = generatedDirectory(context.filesDir)
     check(directory.isDirectory || directory.mkdirs()) { "Could not create generated script directory" }
