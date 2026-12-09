@@ -632,6 +632,12 @@ class MPVView(
     PlaybackSession.setIntegrationOptionString("load-stats-overlay", "no")
     PlaybackSession.updateStatisticsLanguage(context)
     PlaybackSession.command("load-script", awaitInitInputs().statisticsScriptPath)
+    // The bundled detector is independent of user Lua-script settings and runs only for videos.
+    PlaybackSession.setPropertyBoolean(
+      "user-data/mpvrx/auto-crop-enabled",
+      playerPreferences.autoCropBlackBars.get(),
+    )
+    PlaybackSession.command("load-script", MpvScriptAssets.installAutoCropScript(context).absolutePath)
     // Native initialization can run off the main thread. Start with a safe baseline and let the
     // Activity's WindowInsets listener apply the real cutout margins when the view is attached.
     PlaybackSession.setOptionString("osd-margin-x", DEFAULT_OSD_SAFE_MARGIN.toString())
