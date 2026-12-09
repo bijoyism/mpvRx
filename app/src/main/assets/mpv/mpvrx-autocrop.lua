@@ -122,14 +122,9 @@ local function detect_crop()
         mp.set_property("hwdec", "no")
     end
 
-    local ok = mp.command(string.format(
+    mp.command(string.format(
         "no-osd vf pre @%s:cropdetect=limit=%s:round=%d:reset=0",
         cropdetect_label, options.detect_limit, options.detect_round))
-    if not ok then
-        restore_hwdec()
-        mp.msg.warn("Auto-crop: cropdetect filter could not be added")
-        return
-    end
 
     timers.detect_crop = mp.add_timeout(options.detect_seconds, finish_detection)
 end
